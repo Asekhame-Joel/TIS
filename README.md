@@ -27,4 +27,8 @@ scripts/    Local development router and ticket-pricing regression check
 
 See `PAYMENTS_SETUP.md` for the cPanel, database, email, split-payment and go-live checklist.
 
+## Photo gallery
+
+Admins upload and caption photos at `/staff-gallery`; published photos appear at `/gallery`, grouped by album and section, with the names of the people in each photo. Before first use on an existing database, run `database/migrations/2026-12-03-gallery-photos.sql`. Photos are saved in `uploads/gallery/` inside the web root (ignored by Git, untouched by deployments); back that folder up with the database.
+
 See `PHYSICAL_TICKETS.md` for staff setup and the physical ticket generation, distribution, sale, and entrance workflow.

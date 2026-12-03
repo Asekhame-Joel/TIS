@@ -5,3 +5,4 @@
 /tis-private/
 *.log
 .DS_Store
+/public/uploads/gallery/

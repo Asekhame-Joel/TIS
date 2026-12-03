@@ -42,6 +42,7 @@ declare(strict_types=1);
           <li><a href="/programmes">All programmes</a></li>
           <li><a href="/summit">The next Summit</a></li>
           <li><a href="/speakers">Speakers &amp; panelists</a></li>
+          <li><a href="/gallery">Gallery</a></li>
         </ul>
       </div>
       <div>

@@ -16,6 +16,7 @@ $current = static fn (string $page): string => $activePage === $page ? ' aria-cu
         <li><a class="nav-link" href="/process"<?= $current('process') ?>>Process</a></li>
         <li><a class="nav-link" href="/summit"<?= $current('summit') ?>>Next Summit</a></li>
         <li><a class="nav-link" href="/speakers"<?= $current('speakers') ?>>Speakers</a></li>
+        <li><a class="nav-link" href="/gallery"<?= $current('gallery') ?>>Gallery</a></li>
         <li><a class="nav-link" href="/faq"<?= $current('faq') ?>>FAQ</a></li>
         <li><a class="nav-link" href="/contact"<?= $current('contact') ?>>Contact</a></li>
         <li class="nav-cta-mobile"><a class="btn btn-primary" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Get tickets') ?></a></li>

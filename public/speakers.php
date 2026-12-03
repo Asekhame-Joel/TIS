@@ -206,7 +206,7 @@ require __DIR__ . '/_bootstrap.php';
           </div>
           <div class="speakers-cta-actions">
             <a class="btn btn-primary" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve your seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-outline" href="/summit">About the next Summit</a>
+            <a class="btn btn-outline" href="/gallery">See the 2026 gallery</a>
           </div>
         </div>
       </div>
