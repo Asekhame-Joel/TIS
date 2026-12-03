@@ -111,10 +111,10 @@ require __DIR__ . '/_bootstrap.php';
             <div>
               <span class="eyebrow">Next step</span>
               <h2>Decide with the details in front of you.</h2>
-              <p class="lead">See exactly what each tier includes for the 2026 Summit before you reserve.</p>
+              <p class="lead">See exactly what each tier includes for the next Summit before tickets open.</p>
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
-              <a class="btn btn-primary btn-block" href="/summit-2026#tiers">Compare the tiers <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary btn-block" href="/summit#tiers">Compare the tiers <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="btn btn-outline btn-block" href="/faq">Read the FAQ</a>
             </div>
           </div>

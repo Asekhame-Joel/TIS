@@ -47,7 +47,7 @@ require __DIR__ . '/_bootstrap.php';
             <div class="icon-badge teal" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></div>
             <h3>What you get</h3>
             <ul class="check-list" style="margin-top:1rem"><li>Measure your work against a global standard, not a local one</li><li>Sit in conversation with mentors and working professionals</li><li>Encounter ideas outside your immediate circle</li><li>Build relationships that outlast a single session</li></ul>
-            <div class="card-foot"><a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+            <div class="card-foot"><a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
           </div>
         </div>
       </div>
@@ -89,10 +89,10 @@ require __DIR__ . '/_bootstrap.php';
             <div>
               <span class="eyebrow">Next step</span>
               <h2>Ready to work on reach?</h2>
-              <p class="lead">The 2026 Summit runs all three tracks in one day, in one hall, in Okada.</p>
+              <p class="lead">The next Summit runs all three tracks in one day, in one hall. Date and venue to be announced.</p>
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
-              <a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="btn btn-outline btn-block" href="/contact">Ask a question</a>
             </div>
           </div>

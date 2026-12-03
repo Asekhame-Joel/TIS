@@ -13,20 +13,39 @@ foreach ($ticketTiers as $slug => $tier) {
 $standard = $ticketTiers['standard'];
 $premium = $ticketTiers['premium'];
 $vip = $ticketTiers['vip'];
+$salesOpen = tis_ticket_sales_open();
+
+/** Price and call to action for one tier card; switches to "notify me" while sales are closed. */
+$renderTierFooter = static function (array $tier, string $buttonClass, string $shortLabel) use ($salesOpen): void {
+    $slug = (string) $tier['slug'];
+    $label = htmlspecialchars((string) $tier['label']);
+    if ($salesOpen) {
+        $naira = number_format(((int) $tier['ticket_price_kobo']) / 100, 0);
+        echo '<span class="ticket-price-label"></span>';
+        echo '<div class="ticket-price-display" aria-label="' . $label . ' costs ' . $naira . ' naira before checkout fees"><span>NGN</span><strong>' . $naira . '</strong></div>';
+        echo '<small class="ticket-price-meta">Per attendee · checkout charges shown before payment</small>';
+        echo '<button class="btn ' . $buttonClass . ' btn-block tier-buy-button" type="button" data-open-checkout data-tier="' . $slug . '"><span>Choose ' . $shortLabel . '</span><span class="arrow" aria-hidden="true">&rarr;</span></button>';
+        return;
+    }
+    $notifyUrl = '/contact?topic=updates&tier=' . rawurlencode((string) $tier['label']) . '#enquiry-form';
+    echo '<div class="ticket-price-display ticket-price-pending"><strong>Pricing to be announced</strong></div>';
+    echo '<small class="ticket-price-meta">Announced with the date · per attendee</small>';
+    echo '<a class="btn ' . $buttonClass . ' btn-block tier-buy-button" href="' . htmlspecialchars($notifyUrl) . '"><span>Notify me about ' . $shortLabel . '</span><span class="arrow" aria-hidden="true">&rarr;</span></a>';
+};
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Summit 2026 | The Intellectual Summit</title>
-  <meta name="description" content="Book Regular, VIP, or VVIP Special Session tickets for The Intellectual Summit 2026 on 14 November at Okunozee Hall, Okada.">
+  <title>The Next Summit | The Intellectual Summit</title>
+  <meta name="description" content="The next Intellectual Summit is coming. Date and venue to be announced. See the Regular, VIP and VVIP Special Session packages and get notified when tickets open.">
   <meta name="theme-color" content="#1b2a4a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Intellectual Summit">
-  <meta property="og:title" content="Summit 2026 | The Intellectual Summit">
-  <meta property="og:description" content="Book Regular, VIP, or VVIP Special Session tickets for The Intellectual Summit 2026 on 14 November at Okunozee Hall, Okada.">
-  <link rel="canonical" href="/summit-2026">
+  <meta property="og:title" content="The Next Summit | The Intellectual Summit">
+  <meta property="og:description" content="The next Intellectual Summit is coming. Date and venue to be announced. See the Regular, VIP and VVIP Special Session packages and get notified when tickets open.">
+  <link rel="canonical" href="/summit">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,7 +53,7 @@ $vip = $ticketTiers['vip'];
   <link rel="stylesheet" href="<?= tis_asset('/assets/css/responsive.css') ?>">
   <link rel="stylesheet" href="<?= tis_asset('/assets/css/payment.css') ?>">
   <style>
-    /* Summit 2026 page-specific styles */
+    /* Summit page-specific styles */
     .summit-hero {
       position: relative;
       background:
@@ -197,6 +216,10 @@ $vip = $ticketTiers['vip'];
       line-height: 1;
     }
     .ticket-event-seal small { color: rgba(255, 255, 255, 0.66); }
+    .ticket-price-pending strong {
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
 
     .tier-grid {
       position: relative;
@@ -519,7 +542,7 @@ $vip = $ticketTiers['vip'];
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <?php tis_render_header('summit-2026'); ?>
+  <?php tis_render_header('summit'); ?>
   <main id="main">
 
     <section class="summit-hero">
@@ -527,21 +550,21 @@ $vip = $ticketTiers['vip'];
         <nav class="breadcrumb reveal" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <span>Summit 2026</span>
+          <span>The Summit</span>
         </nav>
         <div class="reveal">
-          <span class="eyebrow">Main event, 2026</span>
-          <h1>The Intellectual Summit, live in Okada.</h1>
-          <p class="lead">Choose the ticket package that includes the Summit essentials you need.</p>
+          <span class="eyebrow">Upcoming main event</span>
+          <h1>The next Intellectual Summit is coming.</h1>
+          <p class="lead">Summit 2026 has wrapped, and the next gathering is being planned now. The date and venue will be announced soon. Be among the first to know.</p>
         </div>
         <dl class="details-grid">
           <div class="detail-card reveal">
             <dt>Date</dt>
-            <dd>14 November 2026</dd>
+            <dd>To be announced</dd>
           </div>
           <div class="detail-card reveal reveal-delay-1">
             <dt>Venue</dt>
-            <dd>Okunozee Hall, Okada</dd>
+            <dd>To be announced</dd>
           </div>
           <div class="detail-card reveal reveal-delay-2">
             <dt>Format</dt>
@@ -556,13 +579,18 @@ $vip = $ticketTiers['vip'];
         <div class="ticket-showcase reveal">
           <div class="tier-announcement">
             <div class="tier-announcement-copy">
-              <span class="eyebrow"> pricing now available</span>
+<?php if ($salesOpen): ?>
+              <span class="eyebrow">Tickets now available</span>
               <h2>Choose your access and book securely.</h2>
+<?php else: ?>
+              <span class="eyebrow">Ticket packages</span>
+              <h2>Three ways in. Tickets open when the date is set.</h2>
+<?php endif; ?>
             </div>
-            <div class="ticket-event-seal" aria-label="Summit 2026, 14 November, Okada">
-              <span>Summit 2026</span>
-              <strong>14 Nov</strong>
-              <small>Okada</small>
+            <div class="ticket-event-seal" aria-label="Next Summit, date to be announced">
+              <span>Next Summit</span>
+              <strong>TBA</strong>
+              <small>Date &amp; venue</small>
             </div>
           </div>
 
@@ -577,13 +605,7 @@ $vip = $ticketTiers['vip'];
                 <ul class="tier-benefits"><li>Event access</li><li>TIS curated food pack</li><li>Branded lanyard</li><li>Welcome drink on arrival</li><li>Certificate of participation</li></ul>
               </div>
               <div class="tier-card-footer">
-                <span class="ticket-price-label"></span>
-                <div class="ticket-price-display" aria-label="Regular costs 10,000 naira before checkout fees">
-                  <span>NGN</span>
-                  <strong><?= number_format(((int) $standard['ticket_price_kobo']) / 100, 0) ?></strong>
-                </div>
-                <small class="ticket-price-meta">Per attendee · checkout charges shown before payment</small>
-                <button class="btn btn-outline btn-block tier-buy-button" type="button" data-open-checkout data-tier="standard"><span>Choose Regular</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+                <?php $renderTierFooter($standard, 'btn-outline', 'Regular'); ?>
               </div>
             </article>
 
@@ -601,13 +623,7 @@ $vip = $ticketTiers['vip'];
                 <ul class="tier-benefits"><li>Everything in Regular</li><li>TIS T-shirt + souvenir item</li><li>Reserved seating</li><li>Branded items</li><li>Certificate of participation</li></ul>
               </div>
               <div class="tier-card-footer">
-                <span class="ticket-price-label"></span>
-                <div class="ticket-price-display" aria-label="VIP costs 20,000 naira before checkout fees">
-                  <span>NGN</span>
-                  <strong><?= number_format(((int) $premium['ticket_price_kobo']) / 100, 0) ?></strong>
-                </div>
-                <small class="ticket-price-meta">Per attendee · checkout charges shown before payment</small>
-                <button class="btn btn-primary btn-block tier-buy-button" type="button" data-open-checkout data-tier="premium"><span>Choose VIP</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+                <?php $renderTierFooter($premium, 'btn-primary', 'VIP'); ?>
               </div>
             </article>
 
@@ -621,13 +637,7 @@ $vip = $ticketTiers['vip'];
                 <ul class="tier-benefits"><li>Everything in VIP</li><li>Exclusive closed-door session with speakers</li><li>Front row VVIP seating</li><li>Certificate of participation</li><li>Professional photo session with speakers</li><li>Exclusive VVIP gift pack</li></ul>
               </div>
               <div class="tier-card-footer">
-                <span class="ticket-price-label"></span>
-                <div class="ticket-price-display" aria-label="VVIP Special Session costs 50,000 naira before checkout fees">
-                  <span>NGN</span>
-                  <strong><?= number_format(((int) $vip['ticket_price_kobo']) / 100, 0) ?></strong>
-                </div>
-                <small class="ticket-price-meta">Per attendee · checkout charges shown before payment</small>
-                <button class="btn btn-outline btn-block tier-buy-button" type="button" data-open-checkout data-tier="vip"><span>Choose VVIP</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+                <?php $renderTierFooter($vip, 'btn-outline', 'VVIP'); ?>
               </div>
             </article>
           </div>
@@ -649,22 +659,29 @@ $vip = $ticketTiers['vip'];
           </ul>
         </div>
         <aside class="reservation-card reveal reveal-delay-1" aria-label="Reserve a seat">
+<?php if ($salesOpen): ?>
           <span class="eyebrow" style="color:var(--gold-bright)">Reserving a seat</span>
           <h3>Seats are confirmed only after payment. Every attendee receives a unique ticket by email.</h3>
           <a class="btn btn-primary" href="#ticket-options">Choose your ticket <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<?php else: ?>
+          <span class="eyebrow" style="color:var(--gold-bright)">Be first in line</span>
+          <h3>Seating is limited in every tier. Tell us which one you want and we will let you know the moment tickets open.</h3>
+          <a class="btn btn-primary" href="/contact?topic=updates#enquiry-form">Get notified <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<?php endif; ?>
         </aside>
       </div>
     </section>
 
   </main>
 
+<?php if ($salesOpen): ?>
   <dialog class="checkout-dialog" id="ticket-checkout" aria-labelledby="checkout-title">
     <div class="checkout-shell">
       <button class="checkout-close" type="button" data-close-checkout aria-label="Close checkout">&times;</button>
       <div class="checkout-heading">
         <span class="eyebrow">Secure checkout</span>
         <h2 id="checkout-title">Choose a ticket</h2>
-        <p>14 November 2026 &middot; Okunozee Hall, Okada</p>
+        <p><?= htmlspecialchars((string) (tis_config()['event']['date'] ?? '')) ?> &middot; <?= htmlspecialchars((string) (tis_config()['event']['venue'] ?? '')) ?></p>
       </div>
 
       <div class="checkout-layout">
@@ -721,12 +738,17 @@ $vip = $ticketTiers['vip'];
       </div>
     </div>
   </dialog>
+<?php endif; ?>
 
   <?php tis_render_footer(); ?>
 
 
+<?php if ($salesOpen): ?>
   <script id="ticket-tier-data" type="application/json"><?= json_encode($checkoutTiers, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?></script>
+<?php endif; ?>
   <script src="<?= tis_asset('/assets/js/main.js') ?>"></script>
+<?php if ($salesOpen): ?>
   <script src="<?= tis_asset('/assets/js/payment.js') ?>"></script>
+<?php endif; ?>
 </body>
 </html>

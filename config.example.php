@@ -17,6 +17,9 @@ return [
         'premium' => 'SPL_PREMIUM_REPLACE_ME',
         'vip' => 'SPL_VIP_REPLACE_ME',
     ],
+    // Keep false until the next Summit has a confirmed date and venue.
+    // While false, the website shows the tiers but online checkout is refused.
+    'ticket_sales_open' => false,
     'currency' => 'NGN',
     'secondary_allocation_kobo' => 10000,
 

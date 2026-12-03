@@ -5,7 +5,7 @@ declare(strict_types=1);
 <footer class="site-footer">
   <div class="container">
     <div class="footer-bottom" style="margin-top:0">
-      <p>&copy; 2026 The Intellectual Summit. Global Relevance.</p>
+      <p>&copy; <?= date('Y') ?> The Intellectual Summit. Global Relevance.</p>
       <span>Questions? <a href="mailto:tickets@theintellectualsummit.com">tickets@theintellectualsummit.com</a></span>
     </div>
   </div>
@@ -40,23 +40,22 @@ declare(strict_types=1);
           <li><a href="/programme-voice">Voice</a></li>
           <li><a href="/programme-reach">Reach</a></li>
           <li><a href="/programmes">All programmes</a></li>
-          <li><a href="/summit-2026">Summit 2026</a></li>
+          <li><a href="/summit">The next Summit</a></li>
           <li><a href="/speakers">Speakers &amp; panelists</a></li>
         </ul>
       </div>
       <div>
-        <h4>The 2026 Summit</h4>
+        <h4>The next Summit</h4>
         <ul class="footer-links">
-          <li>14 November 2026</li>
-          <li>Okunozee Hall, Okada</li>
-          <li>Okada, Nigeria &middot; 6.9&deg;N, 5.8&deg;E</li>
+          <li>Date: to be announced</li>
+          <li>Venue: to be announced</li>
           <li>In person, one day</li>
         </ul>
-        <a class="btn btn-primary" style="margin-top:1.25rem" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-primary" style="margin-top:1.25rem" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 The Intellectual Summit. Global Relevance.</p>
+      <p>&copy; <?= date('Y') ?> The Intellectual Summit. Global Relevance.</p>
 <?php if ($founderCredit): ?>
       <p>Founded by Dr Jochebed Emuveyan, Founder, The Intellectual Summit.</p>
 <?php else: ?>

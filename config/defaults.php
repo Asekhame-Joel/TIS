@@ -12,6 +12,9 @@ return [
     ],
     // Legacy fallback for old deployments. New ticket payments use the per-tier codes above.
     'paystack_split_code' => '',
+    // Keep false until the next Summit has a confirmed date and venue.
+    // While false, the website shows the tiers but online checkout is refused.
+    'ticket_sales_open' => false,
     'currency' => 'NGN',
     'secondary_allocation_kobo' => 10000,
     'checkout_rate_limits' => [

@@ -421,6 +421,7 @@ strong { color: var(--ink); font-weight: 700; }
   transform: rotate(2.25deg);
 }
 .hero-flyer-frame {
+  position: relative;
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(18, 38, 73, 0.12);
@@ -428,6 +429,21 @@ strong { color: var(--ink); font-weight: 700; }
   background: var(--white);
   box-shadow: 0 1.5rem 3.5rem rgba(18, 38, 73, 0.18);
 }
+.hero-flyer-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 0.6rem 1.4rem rgba(16, 28, 51, 0.3);
+}
+
 .hero-flyer-frame img {
   display: block;
   width: 100%;
@@ -830,6 +846,7 @@ strong { color: var(--ink); font-weight: 700; }
 .home-ticket-price { display: flex; align-items: baseline; gap: 0.45rem; margin: 0; }
 .home-ticket-price span { color: var(--home-tier-accent); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; }
 .home-ticket-price strong { color: var(--navy-deep); font-family: var(--font-display); font-size: clamp(2.35rem, 4vw, 3.05rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+.home-ticket-price-pending strong { font-size: clamp(1.45rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; }
 .home-tier-featured .home-ticket-price strong { color: var(--white); }
 .home-tier-card-footer small { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 0.69rem; line-height: 1.45; }
 .home-tier-featured .home-tier-card-footer small { color: rgba(255, 255, 255, 0.56); }

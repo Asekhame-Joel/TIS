@@ -8,12 +8,12 @@ require __DIR__ . '/_bootstrap.php';
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | The Intellectual Summit</title>
-  <meta name="description" content="Contact The Intellectual Summit to reserve a seat for the 2026 Summit at Okunozee Hall, Okada, or to ask about the Purpose, Voice and Reach programmes.">
+  <meta name="description" content="Contact The Intellectual Summit to be notified when tickets for the next Summit open, or to ask about the Purpose, Voice and Reach programmes.">
   <meta name="theme-color" content="#1b2a4a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Intellectual Summit">
   <meta property="og:title" content="Contact | The Intellectual Summit">
-  <meta property="og:description" content="Contact The Intellectual Summit to reserve a seat for the 2026 Summit at Okunozee Hall, Okada, or to ask about the Purpose, Voice and Reach programmes.">
+  <meta property="og:description" content="Contact The Intellectual Summit to be notified when tickets for the next Summit open, or to ask about the Purpose, Voice and Reach programmes.">
   <link rel="canonical" href="/contact">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,8 +29,8 @@ require __DIR__ . '/_bootstrap.php';
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></nav>
         <span class="eyebrow">Contact</span>
-        <h1>Reserve a seat or ask a question.</h1>
-        <p class="lead">Tell us what you need and which tier you are considering, and we will come back to you.</p>
+        <h1>Get notified or ask a question.</h1>
+        <p class="lead">The next Summit's date and venue are being finalised. Tell us which tier you are considering and we will let you know the moment tickets open.</p>
       </div>
     </section>
 
@@ -52,7 +52,7 @@ require __DIR__ . '/_bootstrap.php';
   <input
     type="hidden"
     name="subject"
-    value="New 2026 Summit enquiry"
+    value="New Summit enquiry"
   >
 
   <!-- Spam protection -->
@@ -120,8 +120,8 @@ require __DIR__ . '/_bootstrap.php';
   <div class="field">
     <label for="topic">What is this about?</label>
     <select id="topic" name="topic">
-      <option value="Reserving a seat for the 2026 Summit">
-        Reserving a seat for the 2026 Summit
+      <option value="Notify me when tickets for the next Summit open">
+        Notify me when tickets for the next Summit open
       </option>
       <option value="Programme information (Purpose, Voice, Reach)">
         Programme information (Purpose, Voice, Reach)
@@ -160,11 +160,10 @@ require __DIR__ . '/_bootstrap.php';
         </div>
         <div class="reveal reveal-delay-1">
           <span class="eyebrow">Event details</span>
-          <h2>Where to find us.</h2>
+          <h2>The next Summit.</h2>
           <div class="info-list" style="margin-top:1.5rem">
-            <div class="info-item"><div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h4>Summit date</h4><p>14 November 2026</p></div></div>
-            <div class="info-item"><div class="icon-badge blue" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><h4>Venue</h4><p>Okunozee Hall, Okada</p></div></div>
-            <div class="info-item"><div class="icon-badge teal" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></div><div><h4>Location</h4><p>Okada, Nigeria &middot; 6.9&deg;N, 5.8&deg;E</p></div></div>
+            <div class="info-item"><div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h4>Next Summit date</h4><p>To be announced</p></div></div>
+            <div class="info-item"><div class="icon-badge blue" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><h4>Venue</h4><p>To be announced</p></div></div>
             <div class="info-item"><div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div><div><h4>Format</h4><p>In person, one day</p></div></div>
 <div class="info-item">
     <div class="icon-badge" aria-hidden="true">
@@ -195,9 +194,9 @@ require __DIR__ . '/_bootstrap.php';
 </div>
           </div>
           <div class="card" style="margin-top:2rem">
-            <h3>Reserving a seat</h3>
-            <p>Ticket packages are available as Regular, VIP, and VVIP Special Session. For immediate confirmation, book on the Summit 2026 tickets page.</p>
-            <div class="card-foot"><a class="btn btn-outline btn-block" href="/summit-2026#tiers">Compare the tiers</a></div>
+            <h3>Ticket packages</h3>
+            <p>The Summit offers three packages: Regular, VIP, and VVIP Special Session. Tickets open once the date is announced; send the form above to be notified first.</p>
+            <div class="card-foot"><a class="btn btn-outline btn-block" href="/summit#tiers">Compare the tiers</a></div>
           </div>
         </div>
       </div>
@@ -210,10 +209,10 @@ require __DIR__ . '/_bootstrap.php';
             <div>
               <span class="eyebrow">Next step</span>
               <h2>The room fills before the door opens.</h2>
-              <p class="lead">Reserve early: seating for 14 November 2026 is limited in every tier.</p>
+              <p class="lead">Seating at the next Summit will be limited in every tier. Ask to be notified and hear first when tickets open.</p>
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
-              <a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="btn btn-outline btn-block" href="/faq">Read the FAQ</a>
             </div>
           </div>
@@ -225,6 +224,21 @@ require __DIR__ . '/_bootstrap.php';
   </main>
 
   <?php tis_render_footer(); ?>
+  <script>
+    // Pre-select the enquiry form when a "Get notified" button links here.
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var pick = function (id, value) {
+        var select = document.getElementById(id);
+        if (!select || !value) return;
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === value) { select.selectedIndex = i; return; }
+        }
+      };
+      if (params.get("topic") === "updates") pick("topic", "Notify me when tickets for the next Summit open");
+      pick("tier", params.get("tier"));
+    })();
+  </script>
   <script src="<?= tis_asset('/assets/js/main.js') ?>"></script>
 </body>
 </html>

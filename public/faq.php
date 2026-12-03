@@ -8,12 +8,12 @@ require __DIR__ . '/_bootstrap.php';
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ | The Intellectual Summit</title>
-  <meta name="description" content="Frequently asked questions about The Intellectual Summit, the three programme tracks, and the 2026 Summit at Okunozee Hall, Okada.">
+  <meta name="description" content="Frequently asked questions about The Intellectual Summit, the three programme tracks, and the next Summit.">
   <meta name="theme-color" content="#1b2a4a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Intellectual Summit">
   <meta property="og:title" content="FAQ | The Intellectual Summit">
-  <meta property="og:description" content="Frequently asked questions about The Intellectual Summit, the three programme tracks, and the 2026 Summit at Okunozee Hall, Okada.">
+  <meta property="og:description" content="Frequently asked questions about The Intellectual Summit, the three programme tracks, and the next Summit.">
   <link rel="canonical" href="/faq">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@ require __DIR__ . '/_bootstrap.php';
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>FAQ</span></nav>
         <span class="eyebrow">FAQ</span>
         <h1>Answers before you reserve.</h1>
-        <p class="lead">The questions people ask most about the platform and the 2026 Summit.</p>
+        <p class="lead">The questions people ask most about the platform and the next Summit.</p>
       </div>
     </section>
 
@@ -46,8 +46,8 @@ require __DIR__ . '/_bootstrap.php';
             <div class="faq-body"><p>It is built for young people who refuse to think small: students, young professionals, and the mentors who work with them. If you are ready to lead rather than observe, the room is designed for you.</p></div>
           </details>
           <details class="faq reveal">
-            <summary>When and where is the 2026 Summit?</summary>
-            <div class="faq-body"><p>The Summit takes place on 14 November 2026 at Okunozee Hall in Okada. It is an in person event running across a single day.</p></div>
+            <summary>When and where is the next Summit?</summary>
+            <div class="faq-body"><p>The date and venue for the next Summit will be announced soon. It will be an in person event running across a single day. Use the contact form to be notified as soon as details and tickets are released.</p></div>
           </details>
           <details class="faq reveal">
             <summary>What happens on the day?</summary>
@@ -59,7 +59,7 @@ require __DIR__ . '/_bootstrap.php';
           </details>
           <details class="faq reveal">
             <summary>Is seating limited?</summary>
-            <div class="faq-body"><p>Yes. Seating is limited across all three tiers, which is why tickets are booked in advance rather than at the door.</p></div>
+            <div class="faq-body"><p>Yes. Seating is limited across all three tiers, which is why tickets are booked in advance rather than at the door. Tickets open once the date is announced.</p></div>
           </details>
           <details class="faq reveal">
             <summary>Do I need public speaking experience to attend?</summary>
@@ -71,11 +71,11 @@ require __DIR__ . '/_bootstrap.php';
           </details>
           <details class="faq reveal">
             <summary>Is the Summit only for people in Okada or Lagos?</summary>
-            <div class="faq-body"><p>The platform is Lagos born and the 2026 gathering is held in Okada, but the standard TIS works to is deliberately global. Anyone able to attend in person on the day is welcome.</p></div>
+            <div class="faq-body"><p>The platform is Lagos born and the 2026 gathering was held in Okada, but the standard TIS works to is deliberately global. Anyone able to attend in person on the day is welcome.</p></div>
           </details>
           <details class="faq reveal">
             <summary>How do I reserve a seat or ask a question?</summary>
-            <div class="faq-body"><p>Choose a tier on the Summit 2026 page and reserve, or send your question through the enquiry form on the contact page and include the tier you are considering.</p></div>
+            <div class="faq-body"><p>Tickets for the next Summit open once the date is announced. Until then, send the enquiry form on the contact page with the tier you are considering and we will notify you when tickets open. You can ask any question through the same form.</p></div>
           </details>
         </div>
       </div>
@@ -92,7 +92,7 @@ require __DIR__ . '/_bootstrap.php';
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
               <a class="btn btn-primary btn-block" href="/contact">Ask a question <span class="arrow" aria-hidden="true">&rarr;</span></a>
-              <a class="btn btn-outline btn-block" href="/summit-2026#tiers">See the tiers</a>
+              <a class="btn btn-outline btn-block" href="/summit#tiers">See the tiers</a>
             </div>
           </div>
         </div>

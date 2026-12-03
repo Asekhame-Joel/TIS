@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/_bootstrap.php';
 $homeTiers = tis_ticket_tiers();
+$salesOpen = tis_ticket_sales_open();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,12 +10,12 @@ $homeTiers = tis_ticket_tiers();
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Intellectual Summit | Global Relevance</title>
-  <meta name="description" content="A Platform training young people to think clearly, speak with conviction and lead beyond their circle. The 2026 Summit: 14 November, Okunozee Hall, Okada.">
+  <meta name="description" content="A Platform training young people to think clearly, speak with conviction and lead beyond their circle. The next Summit is coming: date and venue to be announced.">
   <meta name="theme-color" content="#1b2a4a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Intellectual Summit">
   <meta property="og:title" content="The Intellectual Summit | Global Relevance">
-  <meta property="og:description" content="A Platform training young people to think clearly, speak with conviction and lead beyond their circle. The 2026 Summit: 14 November, Okunozee Hall, Okada.">
+  <meta property="og:description" content="A Platform training young people to think clearly, speak with conviction and lead beyond their circle. The next Summit is coming: date and venue to be announced.">
   <link rel="canonical" href="/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,29 +30,30 @@ $homeTiers = tis_ticket_tiers();
     <section class="hero hero-home">
       <div class="container hero-inner">
         <div>
-          <span class="eyebrow">Okada, Nigeria &middot; 6.9&deg;N, 5.8&deg;E</span>
+          <span class="eyebrow">The next Summit &middot; Coming soon</span>
           <h1>Global <em>Relevance</em></h1>
           <p class="lead">The Intellectual Summit  trains young people to think clearly, speak with conviction, and lead beyond their immediate circle. One local room. A global standard.</p>
           <div class="btn-row" style="margin-top:2rem">
-            <a class="btn btn-primary" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-primary" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-outline" href="/programmes">What we build</a>
           </div>
           <div class="hero-meta">
-            <span>14 November 2026</span><span>Okunozee Hall, Okada</span><span>In person, one day</span>
+            <span>Date to be announced</span><span>Venue to be announced</span><span>In person, one day</span>
           </div>
         </div>
-        <aside class="hero-flyer-card reveal" aria-label="The Intellectual Summit 2026 event flyer">
+        <aside class="hero-flyer-card reveal" aria-label="Speakers from The Intellectual Summit 2026">
           <figure class="hero-flyer-frame">
             <img
               src="<?= tis_asset('/assets/images/summit-2026-lineup.webp') ?>"
-              alt="The Intellectual Summit 2026 speaker and panelist lineup: Victory Ashaka, Dr Harmony U. Ibezim, Divine M. Chukwuemeka, King Ken, Osuchukwu K. Obiagboso and convener Unique Epunam."
+              alt="Speakers and panelists from The Intellectual Summit 2026: Victory Ashaka, Dr Harmony U. Ibezim, Divine M. Chukwuemeka, King Ken, Osuchukwu K. Obiagboso and convener Unique Epunam."
               width="1200"
               height="1500"
               fetchpriority="high"
               decoding="async"
             >
+            <figcaption class="hero-flyer-badge">Summit 2026 &middot; Past edition</figcaption>
           </figure>
-          <a class="btn btn-primary btn-block hero-flyer-cta" href="/summit-2026#tiers">Explore ticket packages <span aria-hidden="true">&#8594;</span></a>
+          <a class="btn btn-primary btn-block hero-flyer-cta" href="/summit#tiers">Explore ticket packages <span aria-hidden="true">&#8594;</span></a>
         </aside>
       </div>
     </section>
@@ -153,7 +155,7 @@ $homeTiers = tis_ticket_tiers();
         <div class="section-head center reveal">
           <span class="eyebrow">How it works</span>
           <h2>From first look to a seat in the hall.</h2>
-          <p class="lead">A short, clear path to the 2026 Summit.</p>
+          <p class="lead">A short, clear path to the next Summit.</p>
         </div>
         <div class="grid grid-3" style="gap:1.75rem">
           <div class="reveal reveal-delay-0">
@@ -169,7 +171,7 @@ $homeTiers = tis_ticket_tiers();
           <div class="reveal reveal-delay-2">
             <span class="eyebrow">Step 03</span>
             <h3 style="font-size:1.2rem">Reserve your seat</h3>
-            <p>Seating is limited across all three tiers, so a seat is confirmed by payment rather than at the door.</p>
+            <p>Seating is limited across all three tiers. Tickets open once the date is announced, and a seat is confirmed by payment rather than at the door.</p>
           </div>
         </div>
         <div style="text-align:center;margin-top:2.75rem"><a class="btn btn-outline" href="/process">See the full process</a></div>
@@ -179,11 +181,11 @@ $homeTiers = tis_ticket_tiers();
     <section class="section section-cream" id="event">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="eyebrow">Main event, 2026</span>
-          <h2>The Intellectual Summit, live in Okada.</h2>
-          <p class="lead">Choose the ticket package that includes the Summit essentials you need.</p>
+          <span class="eyebrow">Upcoming main event</span>
+          <h2>The next Intellectual Summit is coming.</h2>
+          <p class="lead">Date and venue to be announced. Here is what each ticket package includes, so you can decide before tickets open.</p>
         </div>
-        <div class="home-ticket-showcase reveal" aria-label="Summit 2026 ticket options">
+        <div class="home-ticket-showcase reveal" aria-label="Summit ticket options">
           <div class="home-tier-grid">
             <article class="home-tier-card home-tier-standard reveal reveal-delay-0" aria-labelledby="home-standard-title">
         
@@ -195,10 +197,15 @@ $homeTiers = tis_ticket_tiers();
                 <ul class="home-tier-benefits"><li>Event access</li><li>TIS curated food pack</li><li>Branded lanyard</li><li>Welcome drink on arrival</li><li>Certificate of participation</li></ul>
               </div>
               <footer class="home-tier-card-footer">
+<?php if ($salesOpen): ?>
                 <span class="home-ticket-price-label"></span>
                 <p class="home-ticket-price"><span>NGN</span><strong><?= number_format(((int) $homeTiers['standard']['ticket_price_kobo']) / 100, 0) ?></strong></p>
                 <small>Per attendee · checkout charges shown before payment</small>
-                <a class="btn btn-outline btn-block home-tier-button" href="/summit-2026?tier=standard#tiers">Reserve Regular <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<?php else: ?>
+                <p class="home-ticket-price home-ticket-price-pending"><strong>Pricing to be announced</strong></p>
+                <small>Announced with the date · per attendee</small>
+<?php endif; ?>
+                <a class="btn btn-outline btn-block home-tier-button" href="<?= tis_cta_href('standard') ?>"><?= tis_cta_label('Reserve Regular', 'Notify me about Regular') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               </footer>
             </article>
 
@@ -212,10 +219,15 @@ $homeTiers = tis_ticket_tiers();
                 <ul class="home-tier-benefits"><li>Everything in Regular</li><li>TIS T-shirt + souvenir item</li><li>Reserved seating</li><li>Branded items</li><li>Certificate of participation</li></ul>
               </div>
               <footer class="home-tier-card-footer">
+<?php if ($salesOpen): ?>
                 <span class="home-ticket-price-label"></span>
                 <p class="home-ticket-price"><span>NGN</span><strong><?= number_format(((int) $homeTiers['premium']['ticket_price_kobo']) / 100, 0) ?></strong></p>
                 <small>Per attendee · checkout charges shown before payment</small>
-                <a class="btn btn-primary btn-block home-tier-button" href="/summit-2026?tier=premium#tiers">Reserve VIP <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<?php else: ?>
+                <p class="home-ticket-price home-ticket-price-pending"><strong>Pricing to be announced</strong></p>
+                <small>Announced with the date · per attendee</small>
+<?php endif; ?>
+                <a class="btn btn-primary btn-block home-tier-button" href="<?= tis_cta_href('premium') ?>"><?= tis_cta_label('Reserve VIP', 'Notify me about VIP') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               </footer>
             </article>
 
@@ -229,15 +241,20 @@ $homeTiers = tis_ticket_tiers();
                 <ul class="home-tier-benefits"><li>Everything in VIP</li><li>Exclusive closed-door session with speakers</li><li>Front row VVIP seating</li><li>Certificate of participation</li><li>Professional photo session with speakers</li><li>Exclusive VVIP gift pack</li></ul>
               </div>
               <footer class="home-tier-card-footer">
+<?php if ($salesOpen): ?>
                 <span class="home-ticket-price-label"></span>
                 <p class="home-ticket-price"><span>NGN</span><strong><?= number_format(((int) $homeTiers['vip']['ticket_price_kobo']) / 100, 0) ?></strong></p>
                 <small>Per attendee · checkout charges shown before payment</small>
-                <a class="btn btn-navy btn-block home-tier-button" href="/summit-2026?tier=vip#tiers">Reserve VVIP <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<?php else: ?>
+                <p class="home-ticket-price home-ticket-price-pending"><strong>Pricing to be announced</strong></p>
+                <small>Announced with the date · per attendee</small>
+<?php endif; ?>
+                <a class="btn btn-navy btn-block home-tier-button" href="<?= tis_cta_href('vip') ?>"><?= tis_cta_label('Reserve VVIP', 'Notify me about VVIP') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               </footer>
             </article>
           </div>
         </div>
-        <div style="text-align:center;margin-top:2.5rem"><a class="btn btn-navy" href="/summit-2026">Full event details</a></div>
+        <div style="text-align:center;margin-top:2.5rem"><a class="btn btn-navy" href="/summit">Full event details</a></div>
       </div>
     </section>
 
@@ -257,8 +274,8 @@ $homeTiers = tis_ticket_tiers();
             <div class="faq-body"><p>It is built for young people who refuse to think small: students, young professionals, and the mentors who work with them. If you are ready to lead rather than observe, the room is designed for you.</p></div>
           </details>
           <details class="faq reveal">
-            <summary>When and where is the 2026 Summit?</summary>
-            <div class="faq-body"><p>The Summit takes place on 14 November 2026 at Okunozee Hall in Okada. It is an in person event running across a single day.</p></div>
+            <summary>When and where is the next Summit?</summary>
+            <div class="faq-body"><p>The date and venue for the next Summit will be announced soon. It will be an in person event running across a single day. Use the contact form to be notified as soon as details and tickets are released.</p></div>
           </details>
           <details class="faq reveal">
             <summary>What happens on the day?</summary>
@@ -276,10 +293,10 @@ $homeTiers = tis_ticket_tiers();
             <div>
               <span class="eyebrow">Next step</span>
               <h2>Take the seat, then take the room.</h2>
-              <p class="lead">Seating for the 2026 Summit is limited across three tiers. Reserve yours, or send a question first.</p>
+              <p class="lead">Seating for the next Summit will be limited across three tiers. Ask to be notified when tickets open, or send a question first.</p>
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
-              <a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="btn btn-outline btn-block" href="/contact">Ask a question</a>
             </div>
           </div>

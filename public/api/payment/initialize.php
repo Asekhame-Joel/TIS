@@ -12,6 +12,12 @@ try {
     tis_assert_payment_config();
     $config = tis_config();
     $db = tis_db();
+    if (!tis_ticket_sales_open($config)) {
+        tis_json_response([
+            'success' => false,
+            'message' => 'Ticket sales for the next Summit have not opened yet. Visit the contact page to be notified when they do.',
+        ], 409);
+    }
     $input = tis_json_input();
 
     if (!empty($input['website'])) {
@@ -44,7 +50,7 @@ try {
         tis_json_response(['success' => false, 'message' => 'Choose a valid payment method.'], 422);
     }
     if ($tier === null) {
-        tis_json_response(['success' => false, 'message' => 'Choose a valid Summit 2026 ticket tier.'], 422);
+        tis_json_response(['success' => false, 'message' => 'Choose a valid Summit ticket tier.'], 422);
     }
     $splitCode = tis_ticket_split_code($tierSlug, $config);
 

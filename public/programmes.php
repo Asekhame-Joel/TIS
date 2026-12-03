@@ -88,7 +88,7 @@ require __DIR__ . '/_bootstrap.php';
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
               <a class="btn btn-primary btn-block" href="/contact">Request more information <span class="arrow" aria-hidden="true">&rarr;</span></a>
-              <a class="btn btn-outline btn-block" href="/summit-2026#tiers">See the tiers</a>
+              <a class="btn btn-outline btn-block" href="/summit#tiers">See the tiers</a>
             </div>
           </div>
         </div>

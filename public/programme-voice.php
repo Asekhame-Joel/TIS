@@ -47,7 +47,7 @@ require __DIR__ . '/_bootstrap.php';
             <div class="icon-badge blue" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg></div>
             <h3>What you get</h3>
             <ul class="check-list" style="margin-top:1rem"><li>Build and deliver an argument that holds together</li><li>Speak in front of a live room, not a rehearsal mirror</li><li>Receive honest feedback from peers and mentors</li><li>Handle questions and pushback without losing the thread</li></ul>
-            <div class="card-foot"><a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+            <div class="card-foot"><a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
           </div>
         </div>
       </div>
@@ -89,10 +89,10 @@ require __DIR__ . '/_bootstrap.php';
             <div>
               <span class="eyebrow">Next step</span>
               <h2>Ready to work on voice?</h2>
-              <p class="lead">The 2026 Summit runs all three tracks in one day, in one hall, in Okada.</p>
+              <p class="lead">The next Summit runs all three tracks in one day, in one hall. Date and venue to be announced.</p>
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
-              <a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="btn btn-outline btn-block" href="/contact">Ask a question</a>
             </div>
           </div>

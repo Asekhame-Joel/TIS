@@ -19,7 +19,7 @@ require __DIR__ . '/_bootstrap.php';
 </head>
 <body class="payment-status-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <?php tis_render_header('summit-2026', ['minimal' => true]); ?>
+  <?php tis_render_header('summit', ['minimal' => true]); ?>
 
   <main id="main" class="section-cream">
     <div class="container">
@@ -56,7 +56,7 @@ require __DIR__ . '/_bootstrap.php';
           <a class="btn btn-primary" id="view-ticket" href="#">View or download ticket</a>
           <a class="btn btn-outline" id="download-ticket" href="#">Download PDF</a>
           <button class="btn btn-navy" id="check-again" type="button">Check again</button>
-          <a class="btn btn-outline is-visible" href="/summit-2026">Return to Summit 2026</a>
+          <a class="btn btn-outline is-visible" href="/summit">Back to the Summit</a>
         </div>
       </section>
     </div>

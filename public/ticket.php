@@ -49,7 +49,7 @@ $downloadUrl = '/api/ticket/download.php?token=' . rawurlencode($token) . '&down
 </head>
 <body class="payment-status-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <?php tis_render_header('summit-2026', ['minimal' => true]); ?>
+  <?php tis_render_header('summit', ['minimal' => true]); ?>
 
   <main id="main" class="section-cream">
     <div class="container">
@@ -76,7 +76,7 @@ $downloadUrl = '/api/ticket/download.php?token=' . rawurlencode($token) . '&down
 
           <div class="status-actions">
             <a class="btn btn-primary is-visible" href="<?= $safe($downloadUrl) ?>" download="<?= $safe($order['ticket_number']) ?>.pdf">Download ticket PDF</a>
-            <a class="btn btn-outline is-visible" href="/summit-2026">Return to Summit 2026</a>
+            <a class="btn btn-outline is-visible" href="/summit">Back to the Summit</a>
           </div>
         </section>
       <?php else: ?>
@@ -86,7 +86,7 @@ $downloadUrl = '/api/ticket/download.php?token=' . rawurlencode($token) . '&down
           <h1 id="ticket-page-title">Ticket not found</h1>
           <p class="status-message">This ticket link is invalid or the payment has not been confirmed.</p>
           <div class="status-actions">
-            <a class="btn btn-primary is-visible" href="/summit-2026">Return to Summit 2026</a>
+            <a class="btn btn-primary is-visible" href="/summit">Back to the Summit</a>
             <a class="btn btn-outline is-visible" href="mailto:tickets@theintellectualsummit.com">Contact the ticket team</a>
           </div>
         </section>

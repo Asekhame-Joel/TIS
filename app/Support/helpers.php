@@ -273,6 +273,41 @@ function tis_ticket_split_code(string $tierSlug, ?array $config = null): string
     return trim((string) ($config['paystack_split_code'] ?? ''));
 }
 
+/**
+ * Online checkout stays closed unless the private config opens it explicitly,
+ * so a deployment never sells tickets for an event without a confirmed date.
+ */
+function tis_ticket_sales_open(?array $config = null): bool
+{
+    $config ??= tis_config();
+    return ($config['ticket_sales_open'] ?? false) === true;
+}
+
+/**
+ * Where a "reserve" call to action should go: the ticket tiers while sales are open,
+ * otherwise the enquiry form pre-set to "notify me when tickets open".
+ */
+function tis_cta_href(?string $tierSlug = null): string
+{
+    if (tis_ticket_sales_open()) {
+        return '/summit' . ($tierSlug !== null ? '?tier=' . rawurlencode($tierSlug) : '') . '#tiers';
+    }
+
+    $query = 'topic=updates';
+    if ($tierSlug !== null) {
+        $tier = tis_ticket_tier($tierSlug);
+        if ($tier !== null) {
+            $query .= '&tier=' . rawurlencode((string) $tier['label']);
+        }
+    }
+    return htmlspecialchars('/contact?' . $query . '#enquiry-form', ENT_QUOTES, 'UTF-8');
+}
+
+function tis_cta_label(string $openLabel, string $closedLabel = 'Get notified'): string
+{
+    return htmlspecialchars(tis_ticket_sales_open() ? $openLabel : $closedLabel, ENT_QUOTES, 'UTF-8');
+}
+
 function tis_money(int $amountKobo, bool $includeDecimals = true): string
 {
     $amount = $amountKobo / 100;

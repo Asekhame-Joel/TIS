@@ -64,7 +64,7 @@ require __DIR__ . '/_bootstrap.php';
         <div class="grid grid-3">
           <article class="card reveal"><div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/></svg></div><h3>Talks</h3><p>Sessions built around ideas worth defending, delivered to a room of students, young professionals and mentors rather than to a passive audience.</p></article>
           <article class="card reveal reveal-delay-1"><div class="icon-badge blue" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></div><h3>Workshops</h3><p>Practical work on speaking, structure and direction. Participants do the work in the session rather than take notes about it.</p></article>
-          <article class="card reveal reveal-delay-2"><div class="icon-badge teal" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>The yearly gathering</h3><p>A single day that brings the whole platform into one hall. In 2026 that day is 7 November, at Okunozee Hall in Okada.</p></article>
+          <article class="card reveal reveal-delay-2"><div class="icon-badge teal" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>The yearly gathering</h3><p>A single day that brings the whole platform into one hall. The date and venue of the next gathering will be announced soon.</p></article>
         </div>
       </div>
     </section>
@@ -136,10 +136,10 @@ require __DIR__ . '/_bootstrap.php';
             <div>
               <span class="eyebrow">Next step</span>
               <h2>Come and think in the room with us.</h2>
-              <p class="lead">The 2026 Summit is one day in Okada, with  pricing across three tiers and limited seating.</p>
+              <p class="lead">The next Summit is one day in person, with three ticket tiers and limited seating. Date and venue to be announced.</p>
             </div>
             <div class="btn-row" style="flex-direction:column;align-items:stretch">
-              <a class="btn btn-primary btn-block" href="/summit-2026#tiers">Reserve a seat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary btn-block" href="<?= tis_cta_href() ?>"><?= tis_cta_label('Reserve a seat') ?> <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="btn btn-outline btn-block" href="/contact">Ask a question</a>
             </div>
           </div>
